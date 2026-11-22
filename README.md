@@ -23,10 +23,6 @@
     <td width="50%"><img src="screenshots/05-qr-code.png" alt="QR code"><br><sub><b>Generated QR code</b></sub></td>
     <td width="50%"><img src="screenshots/06-swagger-api.png" alt="Swagger"><br><sub><b>Swagger UI at /api/docs</b></sub></td>
   </tr>
-  <tr>
-    <td width="50%"><img src="screenshots/07-jenkins-pipeline.png" alt="Jenkins"><br><sub><b>Jenkins pipeline, all stages green</b></sub></td>
-    <td width="50%"></td>
-  </tr>
 </table>
 
 > **Before publishing screenshots:** blur public IP addresses, JWT tokens and your AWS account ID.
