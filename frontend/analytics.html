@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analytics - LinkLens</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <span class="text-xl font-bold text-indigo-600">&#128269; LinkLens</span>
+      <div class="flex items-center gap-3">
+        <a class="btn" href="dashboard.html">&larr; Dashboard</a>
+        <button id="logout" class="btn">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-8 space-y-6">
+    <section class="card flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="min-w-0">
+        <p id="short" class="font-mono text-lg font-semibold text-indigo-600 break-all">Loading...</p>
+        <p id="original" class="text-sm text-slate-500 truncate"></p>
+      </div>
+      <div class="flex items-center gap-6">
+        <div class="text-right">
+          <p class="text-xs text-slate-500">Total clicks</p>
+          <p id="total" class="text-3xl font-bold">-</p>
+        </div>
+        <a id="public" class="btn" target="_blank" rel="noopener">Public page</a>
+        <button id="delete" class="btn btn-danger">Delete link</button>
+      </div>
+    </section>
+
+    <p id="error" class="text-sm text-red-600"></p>
+
+    <section class="card">
+      <h2 class="font-semibold mb-3">Clicks over the last 30 days</h2>
+      <canvas id="line-chart" height="90"></canvas>
+    </section>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <section class="card">
+        <h2 class="font-semibold mb-3">Top 5 referrers</h2>
+        <canvas id="bar-chart" height="200"></canvas>
+      </section>
+      <section class="card">
+        <h2 class="font-semibold mb-3">Device breakdown</h2>
+        <div class="max-w-xs mx-auto"><canvas id="doughnut-chart"></canvas></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2 class="font-semibold mb-3">Top 5 countries</h2>
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left text-slate-500 border-b border-slate-200">
+            <th class="py-2 font-medium">Country</th>
+            <th class="py-2 font-medium text-right">Clicks</th>
+          </tr>
+        </thead>
+        <tbody id="countries"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

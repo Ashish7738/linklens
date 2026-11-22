@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkLens - Short links with live analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+  <header class="max-w-5xl mx-auto px-6 py-5 flex items-center justify-between">
+    <span class="text-xl font-bold text-indigo-600">&#128269; LinkLens</span>
+    <a class="text-sm text-slate-500 hover:text-slate-800" href="/api/docs">API docs</a>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-10 grid md:grid-cols-2 gap-12 items-center">
+    <section>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+        Shorten links.<br><span class="text-indigo-600">See who clicks.</span>
+      </h1>
+      <p class="mt-5 text-slate-600 text-lg">
+        Create short links with custom slugs, expiry dates and QR codes. Watch clicks,
+        referrers, devices and countries update live, and share a public stats page with anyone.
+      </p>
+      <ul class="mt-6 space-y-2 text-slate-600 text-sm">
+        <li>&#10003; Clicks over time, top referrers, device breakdown</li>
+        <li>&#10003; Downloadable QR code for every link</li>
+        <li>&#10003; Public, no-login stats page per link</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="flex gap-2 mb-5">
+        <button id="tab-login" type="button" class="flex-1 py-2 rounded-lg text-sm font-medium">Log in</button>
+        <button id="tab-register" type="button" class="flex-1 py-2 rounded-lg text-sm font-medium">Register</button>
+      </div>
+      <form id="auth-form" class="space-y-4">
+        <div>
+          <label for="email" class="block text-sm font-medium mb-1">Email</label>
+          <input id="email" type="email" required autocomplete="email" class="input" placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="password" class="block text-sm font-medium mb-1">Password</label>
+          <input id="password" type="password" required minlength="8" autocomplete="current-password" class="input" placeholder="At least 8 characters">
+        </div>
+        <p id="auth-error" class="text-sm text-red-600 min-h-[1.25rem]"></p>
+        <button id="auth-submit" type="submit" class="btn btn-primary w-full justify-center py-2">Log in</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

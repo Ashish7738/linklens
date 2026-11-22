@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - LinkLens</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <span class="text-xl font-bold text-indigo-600">&#128269; LinkLens</span>
+      <div class="flex items-center gap-4">
+        <a class="text-sm text-slate-500 hover:text-slate-800" href="/api/docs" target="_blank" rel="noopener">API docs</a>
+        <button id="logout" class="btn">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-8 space-y-8">
+    <section class="card">
+      <h2 class="text-lg font-semibold mb-4">Create a short link</h2>
+      <form id="create-form" class="grid md:grid-cols-12 gap-3 items-end">
+        <div class="md:col-span-5">
+          <label for="url" class="block text-xs font-medium text-slate-500 mb-1">Long URL</label>
+          <input id="url" type="url" required class="input" placeholder="https://example.com/very/long/url">
+        </div>
+        <div class="md:col-span-2">
+          <label for="slug" class="block text-xs font-medium text-slate-500 mb-1">Custom slug (optional)</label>
+          <input id="slug" type="text" pattern="[a-zA-Z0-9_\-]{3,20}" class="input" placeholder="my-link">
+        </div>
+        <div class="md:col-span-3">
+          <label for="expires" class="block text-xs font-medium text-slate-500 mb-1">Expires (optional)</label>
+          <input id="expires" type="datetime-local" class="input">
+        </div>
+        <div class="md:col-span-2">
+          <button id="create-btn" type="submit" class="btn btn-primary w-full justify-center py-2">Shorten</button>
+        </div>
+      </form>
+      <p id="msg" class="text-sm mt-3 min-h-[1.25rem]"></p>
+    </section>
+
+    <section class="card overflow-x-auto">
+      <h2 class="text-lg font-semibold mb-4">My links</h2>
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left text-slate-500 border-b border-slate-200">
+            <th class="py-2 pr-4 font-medium">Short URL</th>
+            <th class="py-2 pr-4 font-medium">Original URL</th>
+            <th class="py-2 pr-4 font-medium text-right">Clicks</th>
+            <th class="py-2 pr-4 font-medium">Created</th>
+            <th class="py-2 font-medium">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="links"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
